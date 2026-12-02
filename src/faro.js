@@ -16,7 +16,9 @@
 
     function enviar(nombre, atributos) {
         try {
-            faroInst.api.pushEvent(nombre, atributos);
+            // skipDedupe: Faro descarta por defecto un evento idéntico al anterior; aquí cada
+            // ocurrencia cuenta (dos recargas o dos rechazos seguidos deben contarse dos veces).
+            faroInst.api.pushEvent(nombre, atributos, undefined, { skipDedupe: true });
         } catch (e) {
             // La observabilidad nunca debe romper la aplicación.
         }
